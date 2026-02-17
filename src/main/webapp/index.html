@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employment Application</title>
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	background-color: #f5f5f5;
+	padding: 20px;
+}
+
+.container {
+	max-width: 750px;
+	margin: 0 auto;
+	background: #fff;
+	border: 2px solid #000;
+}
+
+/* Header with logo and title */
+.header {
+	display: flex;
+	align-items: center;
+	border-bottom: 2px solid #000;
+	padding: 10px 20px;
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 140px;
+}
+
+.logo-star {
+	font-size: 30px;
+}
+
+.logo-text {
+	font-size: 14px;
+	font-weight: bold;
+	line-height: 1.2;
+}
+
+.header-title {
+	flex: 1;
+	background-color: #000;
+	color: #fff;
+	text-align: center;
+	padding: 12px 20px;
+	font-size: 22px;
+	font-weight: bold;
+}
+
+/* Section styles */
+.section {
+	padding: 15px 20px;
+	border-bottom: 2px solid #000;
+}
+
+.section:last-of-type {
+	border-bottom: none;
+}
+
+.section-title {
+	background-color: #000;
+	color: #fff;
+	padding: 6px 15px;
+	font-size: 14px;
+	font-weight: bold;
+	display: inline-block;
+	margin-bottom: 15px;
+}
+
+/* Form row styles */
+.form-row {
+	display: flex;
+	flex-wrap: wrap;
+	margin-bottom: 12px;
+	align-items: center;
+}
+
+.form-row label {
+	width: 160px;
+	font-weight: bold;
+	font-size: 13px;
+}
+
+.form-row input[type="text"], .form-row input[type="email"], .form-row input[type="date"],
+	.form-row input[type="tel"], .form-row select, .form-row textarea {
+	flex: 1;
+	padding: 6px 8px;
+	border: 1px solid #000;
+	font-size: 13px;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.form-row-half {
+	display: flex;
+	flex-wrap: wrap;
+	margin-bottom: 12px;
+	align-items: center;
+}
+
+.form-row-half .half {
+	display: flex;
+	align-items: center;
+	width: 50%;
+}
+
+.form-row-half .half label {
+	width: 100px;
+	font-weight: bold;
+	font-size: 13px;
+}
+
+.form-row-half .half input, .form-row-half .half select {
+	flex: 1;
+	padding: 6px 8px;
+	border: 1px solid #000;
+	font-size: 13px;
+	margin-right: 15px;
+}
+
+/* Radio group */
+.radio-group {
+	display: flex;
+	gap: 20px;
+}
+
+.radio-group label {
+	width: auto;
+	font-weight: normal;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 13px;
+}
+
+/* Question text */
+.question-text {
+	font-weight: bold;
+	font-size: 13px;
+	margin-bottom: 8px;
+}
+
+/* Footer / Submit section */
+.footer {
+	border-top: 2px solid #000;
+	padding: 15px 20px;
+	display: flex;
+	align-items: center;
+	background-color: #f9f9f9;
+}
+
+.footer-text {
+	flex: 1;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.footer-submit {
+	min-width: 200px;
+	text-align: center;
+}
+
+.footer-submit label {
+	display: block;
+	font-weight: bold;
+	font-size: 13px;
+	margin-bottom: 8px;
+}
+
+.submit-btn {
+	background-color: #000;
+	color: #fff;
+	padding: 10px 30px;
+	font-size: 14px;
+	font-weight: bold;
+	border: 2px solid #000;
+	cursor: pointer;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+	background-color: #333;
+}
+</style>
+</head>
+<body>
+	<div class="container">
+
+		<!-- Header -->
+		<div class="header">
+			<div class="logo">
+				<span class="logo-star">&#9733;</span>
+				<div class="logo-text">
+					John<br>Company
+				</div>
+			</div>
+			<div class="header-title">Employment Application</div>
+		</div>
+
+		<form action="submitApplication" method="POST">
+
+			<!-- Personal Information Section -->
+			<div class="section">
+				<div class="section-title">Personal Information</div>
+
+				<div class="form-row">
+					<label for="fullName">Full Name</label> <input type="text"
+						id="fullName" name="fullName" required maxlength="50"
+						pattern="[A-Za-z\s]{1,50}"
+						title="Only letters and spaces allowed, up to 50 characters">
+				</div>
+
+				<div class="form-row">
+					<label for="currentAddress">Current Address</label> <input
+						type="text" id="currentAddress" name="currentAddress" required
+						maxlength="200" title="Enter your current address">
+				</div>
+
+				<div class="form-row-half">
+					<div class="half">
+						<label for="contactNumber">Contact Number</label> <input
+							type="tel" id="contactNumber" name="contactNumber" required
+							maxlength="10" pattern="[0-9]{10}"
+							title="Exactly 10 digits required">
+					</div>
+					<div class="half">
+						<label for="emailAddress">Email Address</label> <input
+							type="email" id="emailAddress" name="emailAddress" required
+							title="Enter a valid email address">
+					</div>
+				</div>
+
+				<div class="form-row-half">
+					<div class="half">
+						<label for="highestEducation">Highest Educational
+							Attainment</label> <input type="text" id="highestEducation"
+							name="highestEducation" required maxlength="100"
+							title="Enter your highest educational attainment">
+					</div>
+					<div class="half">
+						<label>Gender</label>
+						<div class="radio-group">
+							<label><input type="radio" name="gender" value="Male"
+								required> Male</label> <label><input type="radio"
+								name="gender" value="Female"> Female</label> <label><input
+								type="radio" name="gender" value="Other"> Other</label>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Employment Eligibility Section -->
+			<div class="section">
+				<div class="section-title">Employment Eligibility</div>
+
+				<div class="form-row-half">
+					<div class="half">
+						<label for="dateAvailable">Date Available</label> <input
+							type="date" id="dateAvailable" name="dateAvailable" required
+							title="Select the date you are available to start">
+					</div>
+					<div class="half">
+						<label for="desiredPosition">Desired Position</label> <input
+							type="text" id="desiredPosition" name="desiredPosition" required
+							maxlength="100" title="Enter your desired position">
+					</div>
+				</div>
+
+				<div class="form-row">
+					<label for="desiredSalary">Desired Salary</label> <input
+						type="text" id="desiredSalary" name="desiredSalary" required
+						pattern="\d{1,6}(\.\d{1,2})?"
+						title="Up to 6 digits with optional 2 decimal places (e.g. 999900.60)">
+				</div>
+
+				<div class="question-text">Are you legally authorized to work
+					in the country?</div>
+				<div class="form-row">
+					<div class="radio-group">
+						<label><input type="radio" name="authorizedToWork"
+							value="Yes" required> Yes</label> <label><input
+							type="radio" name="authorizedToWork" value="No"> No</label>
+					</div>
+				</div>
+
+				<div class="question-text">Do you have relatives working for
+					our company?</div>
+				<div class="form-row">
+					<div class="radio-group">
+						<label><input type="radio" name="hasRelatives" value="Yes"
+							required> Yes</label> <label><input type="radio"
+							name="hasRelatives" value="No"> No</label>
+					</div>
+				</div>
+
+				<div class="form-row">
+					<label for="relativesExplanation">If yes, please explain
+						further</label> <input type="text" id="relativesExplanation"
+						name="relativesExplanation" maxlength="500"
+						title="Explain your relationship if applicable">
+				</div>
+			</div>
+
+			<!-- Footer / Submit Section (replaces Signature) -->
+			<div class="footer">
+				<div class="footer-text">By submitting this application, you
+					agree to adhere to company policies and provide accurate
+					information throughout the employment process.</div>
+				<div class="footer-submit">
+					<label>Applicant's Signature</label>
+					<button type="submit" class="submit-btn">Submit</button>
+				</div>
+			</div>
+
+		</form>
+	</div>
+</body>
+</html>
